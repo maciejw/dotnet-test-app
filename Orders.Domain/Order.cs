@@ -1,16 +1,5 @@
 namespace Orders.Domain;
 
-public enum OrderStatus
-{
-    Draft = 0,
-    Paid = 1
-}
-
-public sealed record OrderItem(string Name, int Quantity, decimal UnitPrice)
-{
-    public decimal LineTotal => Quantity * UnitPrice;
-}
-
 public sealed class Order
 {
     public Guid Id { get; }
@@ -68,39 +57,5 @@ public sealed class Order
     public void MarkPaid()
     {
         Status = OrderStatus.Paid;
-    }
-}
-
-public sealed class OrderService
-{
-    private readonly Dictionary<Guid, Order> _orders = new();
-
-    public Order CreateOrder(string customerId, IEnumerable<OrderItem> items)
-    {
-        var order = Order.Create(customerId, items);
-        _orders[order.Id] = order;
-        return order;
-    }
-
-    public IReadOnlyCollection<Order> GetOrders()
-    {
-        return _orders.Values.ToArray();
-    }
-
-    public Order? GetOrder(Guid id)
-    {
-        return _orders.GetValueOrDefault(id);
-    }
-
-    public bool MarkPaid(Guid id)
-    {
-        var order = GetOrder(id);
-        if (order is null)
-        {
-            return false;
-        }
-
-        order.MarkPaid();
-        return true;
     }
 }
