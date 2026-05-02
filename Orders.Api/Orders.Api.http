@@ -1,0 +1,6 @@
+@Orders.Api_HostAddress = http://localhost:5285
+
+GET {{Orders.Api_HostAddress}}/health
+Accept: application/json
+
+###

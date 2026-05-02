@@ -1,0 +1,4 @@
+prefix_rule(pattern=["dotnet", "format"], decision="allow")
+prefix_rule(pattern=["dotnet", "restore"], decision="allow")
+prefix_rule(pattern=["dotnet", "build"], decision="allow")
+prefix_rule(pattern=["dotnet", "test"], decision="allow")
