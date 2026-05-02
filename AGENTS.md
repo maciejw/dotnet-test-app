@@ -47,6 +47,14 @@ Git history is not available in this workspace snapshot, so use short, imperativ
 
 The projects target `net10.0` (`global.json` is present), so use the SDK already configured for the repository. Do not introduce custom SDK install paths or suppress warnings without a concrete reason. Prompt the user before modifying project files in ways that change project references or package references. If local `dotnet` commands fail because of environment or access restrictions, document that in the PR handoff.
 
+## .NET API Usage Guidance
+
+Before implementing or changing usage of ASP.NET Core/.NET APIs, verify the recommended approach in official Microsoft documentation first. Do not freestyle framework patterns when guidance exists (for example, validation, endpoint wiring, result types, hosting, DI, or middleware behavior).
+
+## API Contract Metadata Convention
+
+For validated endpoints, always declare validation error responses in OpenAPI metadata so clients can discover them from the contract. At minimum, include `400` as `ValidationProblemDetails` (`application/problem+json`) using endpoint metadata conventions/extensions rather than ad-hoc omissions.
+
 ## Command Execution
 
 When running shell commands, execute the requested command directly. Do not wrap commands in an extra shell such as `pwsh -Command`, `powershell -Command`, `cmd /c`, or `bash -lc` unless the user explicitly asks for that wrapper or the command cannot be expressed otherwise.
