@@ -1,5 +1,4 @@
-using Microsoft.AspNetCore.Http.HttpResults;
-using Orders.Api.Contracts;
+using Orders.Api.Endpoints.Orders;
 using Orders.Domain;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,19 +22,7 @@ app.UseHttpsRedirection();
 app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }))
     .WithName("GetHealth");
 
-app.MapPost(
-        "/orders",
-        Results<Created<CreateOrderResponse>, ValidationProblem> (CreateOrderRequest request, OrderService orderService) =>
-        {
-            var order = orderService.CreateOrder(
-                request.CustomerId,
-                request.Items.Select(item => new OrderItem(item.Name, item.Quantity, item.UnitPrice)));
-
-            var response = new CreateOrderResponse(order.Id, order.CustomerId, order.Total, order.Status.ToString());
-            return TypedResults.Created($"/orders/{order.Id}", response);
-        })
-    .ProducesValidationProblem(StatusCodes.Status400BadRequest)
-    .WithName("CreateOrder");
+app.MapOrders();
 
 app.Run();
 

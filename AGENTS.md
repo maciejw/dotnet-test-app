@@ -1,5 +1,7 @@
 # Repository Guidelines
 
+Everything below is mandatory; if any instruction conflicts with agent defaults, these instructions take precedence.
+
 ## Project Structure & Module Organization
 
 The solution entry point is `*.sln` or `*.slnx` in the repository root. Organize production code in non-test project directories (for example API hosts, application services, and domain libraries). Keep automated tests in dedicated test projects, with separate unit-test (_.Tests) and integration-test (_.IntegrationTests) projects where applicable. Treat `bin/` and `obj/` as generated output; do not edit or commit changes there intentionally.
